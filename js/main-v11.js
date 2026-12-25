@@ -565,23 +565,16 @@ class Film {
     this.pct = $('[data-ov-pct]', this.root); this.dayTag = $('[data-ov-day]', this.root);
     this.ok = $('[data-ov-ok]', this.root); this.done = $('[data-ov-done]', this.root); this.ticks = $$('[data-ov-tick]', this.root);
     this.wetline = $('[data-ov-wetline]', this.root);
-    const stage = $('[data-process]');
-    const grid = stage ? ($('.process__pin', stage) || stage) : null;
+    const pin = $('[data-process]');
     this.steps.forEach((st) => st.addEventListener('click', () => {
       const trig = this.trigger; if (!trig) return;
       const i = +st.dataset.step; const y = trig.start + (trig.end - trig.start) * [0.12, 0.45, 0.66, 0.99][i];
       lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
     }));
     const len = () => VH() * (MOBILE() ? 3 : 4);
-    const hdr = () => (document.querySelector('.ft-header')?.offsetHeight || (MOBILE() ? 70 : 126));
-    // Desktop pins the whole block (heading + steps + film) so the title stays visible.
-    // Mobile pins only the steps/film grid so the heading can scroll away and the grid fits.
-    const triggerEl = MOBILE() ? grid : stage;
-    const pinEl = MOBILE() ? grid : stage;
     this.trigger = ScrollTrigger.create({
-      trigger: triggerEl, start: () => 'top top+=' + (MOBILE() ? hdr() : hdr() + 8), end: () => '+=' + len(), pin: pinEl, pinSpacing: true,
+      trigger: pin, start: () => (MOBILE() ? 'top top+=64' : 'center center'), end: () => '+=' + len(), pin: true, pinSpacing: true,
       onUpdate: (st) => this.set(st.progress), refreshPriority: 2,
-      onToggle: (self) => document.body.classList.toggle('process-pinned', self.isActive),
     });
     this.set(STILL ? +(Q.get('film') ?? 0.12) : 0);
   }
@@ -624,7 +617,7 @@ class Film {
     const ok = L(0.71, 0.725); this.ok.style.opacity = ok; this.ok.style.transform = `scale(${0.8 + 0.2 * ok})`;
     this.ticks.forEach((t, i) => t.classList.toggle('is-on', s > [0.855, 0.91, 0.94, 0.965][i]));
     const dn = L(0.975, 0.99); this.done.style.opacity = dn; this.done.style.transform = `scale(${0.8 + 0.2 * dn})`;
-    const fi = s < 0.25 ? 0 : s < 0.5 ? 1 : s < 0.75 ? 2 : s < 0.89 ? 3 : 4;
+    const fi = s < 0.33 ? 0 : s < 0.535 ? 1 : s < 0.8 ? 2 : s < 0.935 ? 3 : 4;
     if (this.day.dataset.i !== String(fi)) { this.day.dataset.i = fi; this.day.textContent = FILM[fi].day; this.fallback.src = `/restorationcanada-preview/assets/img/v10/${FILM[fi].img}-1280x720.jpg`; }
   }
   showVid(v) { Object.values(this.vids).forEach((x) => x.classList.toggle('is-on', x === v)); }
