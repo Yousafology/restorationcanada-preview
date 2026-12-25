@@ -1,0 +1,30 @@
+{
+  "name": "Restoration Canada — 24/7 Water, Fire & Storm Damage",
+  "short_name": "Restoration CA",
+  "description": "24/7 emergency water, fire and storm damage restoration across Toronto and the GTA. A real person answers in under 30 seconds.",
+  "start_url": "/restorationcanada-preview/v9/",
+  "scope": "/restorationcanada-preview/v9/",
+  "display": "browser",
+  "background_color": "#0E1012",
+  "theme_color": "#0E1012",
+  "icons": [
+    {
+      "src": "/restorationcanada-preview/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/restorationcanada-preview/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/restorationcanada-preview/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

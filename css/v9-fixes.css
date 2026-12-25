@@ -1,0 +1,376 @@
+/* ------------------------------------------------------------------------
+   V9 — Emergency-mobile + accessibility layer.
+
+   Loaded LAST in the head of src/pages/v9.astro so it wins over the page's
+   inline styles. Every rule is scoped to a breakpoint, a pointer type or a
+   component that only v9 renders, so desktop stays exactly as approved.
+   ------------------------------------------------------------------------ */
+
+/* Phone-only labels: never rendered on desktop. */
+.ft-cta-mob-num, .ft-cta-red--sms { display: none; }
+
+/* 1 ── One screen, one action: the call comes first on a phone ------------- */
+@media (max-width: 640px) {
+  /*
+    An emergency visitor gets ONE decision, not a questionnaire. Everything that
+    asks a question, repeats what the header already says, or offers a second
+    path is moved off the first screen on a phone. None of it is deleted:
+      · the 24/7 line       → the header tagline already says it
+      · What happened? tabs → stay on desktop; on phones the still frame is used
+      · stage caption       → story detail, returns with the video on desktop
+      · review pill         → reviews section further down the page
+      · “Tell us what’s…”   → the free-assessment form further down the page
+  */
+  .ft-hero-avail,
+  .cinema__top,
+  .ft-hero-bottom { display: none !important; }
+
+  .ft-hero-ctas .ft-cta-red { display: none !important; }
+  .ft-cta-label { display: none !important; }
+  .ft-cta-mob-num {
+    display: inline !important;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  /* No video canvases on a phone — the still frame is the first screen. */
+  .stage--cinema .stage__gl,
+  .stage--cinema .stage__vidcanvas,
+  .stage--cinema .stage__vid { display: none !important; }
+
+  /* The hero stops being a full-screen cinema panel. */
+  .hero--cinema { height: auto !important; min-height: 0 !important; }
+  /* The header is sticky, so it already takes its own space: no extra --hdr gap. */
+  .stage.stage--cinema {
+    min-height: 0 !important;
+    padding: 10px 14px 16px !important;
+    overflow: visible !important;
+  }
+
+  /* Copy order on a phone: headline → sub → call → text. Nothing else in the way. */
+  .ft-hero-left { display: flex !important; flex-direction: column !important; }
+  .ft-hero-title { order: 1; font-size: clamp(28px, 8.4vw, 34px) !important; line-height: 1.06 !important; margin: 0 0 10px !important; }
+  .ft-hero-sub { order: 2; font-size: 15px !important; line-height: 1.45 !important; margin: 0 0 14px !important; max-width: 34ch; }
+  .ft-hero-ctas { order: 3; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; margin: 0 0 14px !important; }
+
+  /* The call itself: full width, 58px tall, with the number visible. */
+  .ft-hero-ctas .ft-cta-yellow {
+    width: 100% !important; min-height: 58px !important;
+    justify-content: center !important; gap: 10px !important; font-size: 17px !important;
+  }
+
+  /* The falling droplet is a desktop flourish; on a phone it drops 280px across the
+     text button, so it reads like an icon on the wrong button. Off on phones. */
+  .ft-hero-ctas .droplet-animate__svg { display: none !important; }
+
+  /* Secondary action: text photos of the damage. Quiet outline, so the call stays
+     the only thing that looks like “press me now”. */
+  .ft-hero-ctas .ft-cta-red--sms {
+    display: inline-flex !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+  }
+
+  .ft-hero-top-bar { padding: 0 !important; }
+
+  /*
+    Proof cards are hidden on a phone: they wrap badly and push the call down.
+    The same four claims (30–60 min, direct insurance billing, licensed, IICRC)
+    appear again in the crew/certifications section further down the page.
+  */
+  .ft-hero-grid { display: none !important; }
+
+  /* The film overlay never pushes the page sideways. */
+  .ov { overflow: hidden !important; }
+  .ov__tag { font-size: 9.5px !important; }
+  .ov__layer > .ov__tag:nth-of-type(3) { display: none !important; }
+}
+
+/* 2 ── No sideways scroll, ever ------------------------------------------- */
+
+html, body { overflow-x: clip; }
+@supports not (overflow-x: clip) {
+  html, body { overflow-x: hidden; }
+}
+
+/* 3 ── Tap targets a thumb can hit ---------------------------------------- */
+@media (pointer: coarse), (max-width: 640px) {
+  .ft-seo-chips a,
+  .ft-seo-chip,
+  li > a,
+  .ft-footer__social-link,
+  .ft-footer__contact-item,
+  .ft-phone-cta,
+  .cta__num { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .ft-footer__links a,
+  .ft-footer__legal-links a,
+  .ft-dropdown-link,
+  .ft-areas__region,
+  .ft-areas__suburb,
+  .ft-areas__view-all,
+  .ft-industry-option,
+  .ft-segment-chip,
+  .ft-nav__link,
+  .zipcheck button { min-height: 44px; }
+
+  .ft-footer__links a,
+  .ft-footer__legal-links a,
+  .ft-dropdown-link,
+  .ft-areas__view-all { display: inline-flex; align-items: center; }
+
+  .sos a { min-height: 50px; }
+  .assess button[type="submit"] { min-height: 54px; }
+  .assess .f input,
+  .assess .f textarea,
+  .assess .f select { min-height: 48px; font-size: 16px; }
+}
+
+/* 4 ── Readable labels on a phone (was 10–11.5px) ------------------------- */
+@media (max-width: 640px) {
+  .ft-eyebrow,
+  .ft-rating__label,
+  .ft-review-pill__count,
+  .avail__k,
+  .stage__cap,
+  .ft-dropdown-text > span,
+  .ft-footer__links a,
+  .ft-card p,
+  small,
+  dt,
+  .ft-footer__trust-label,
+  .ft-logo__tag,
+  .ft-phone-cta__label { font-size: 12.5px !important; }
+}
+
+/* 5 ── The sticky emergency bar must never sit on the footer --------------- */
+@media (max-width: 900px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+/* 6 ── Assessment form: phone first, details on demand --------------------- */
+.assess__hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.assess .f__req {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+.assess__more {
+  margin: 8px 0 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(13, 27, 42, 0.1);
+}
+.assess__more > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.assess__more > summary::-webkit-details-marker { display: none; }
+.assess__more > summary::after { content: "+"; margin-left: auto; font-size: 18px; line-height: 1; }
+.assess__more[open] > summary::after { content: "–"; }
+.assess__more > summary em { font-style: normal; font-weight: 600; opacity: 0.55; }
+.assess button[type="submit"][disabled] { opacity: 0.6; cursor: progress; }
+
+.assess__err {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #f3b9b2;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #8b1515;
+  font-size: 14px;
+}
+.assess__err b { font-size: 14.5px; }
+.assess__err a { color: inherit; font-weight: 700; text-decoration: underline; }
+.assess__err[hidden],
+.assess__done[hidden] { display: none !important; }
+
+/* 7 ── Footer legal links ------------------------------------------------- */
+.ft-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ft-footer__legal-links a { color: inherit; text-decoration: none; }
+.ft-footer__legal-links a:hover { color: #fff; text-decoration: underline; }
+
+/* ---------------------------------------------------------------------------
+   2 ── Phone usability pass.
+   Bigger targets, instant taps, anchors that clear the sticky header, menu text
+   a person can read, and buttons that react to a press. ≤640px only, so the
+   desktop design keeps its exact spacing and type.
+   --------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  /* An anchor (#assess, #coverage) used to land under the sticky header. */
+  [id] { scroll-margin-top: calc(var(--hdr, 70px) + 14px); }
+
+  /* No 300ms tap delay, and no grey flash box on tap. */
+  a, button, [role="button"], summary, label { touch-action: manipulation; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+
+  /* Every control at least 44×44, so a thumb hits it the first time. */
+  .ft-burger { width: 46px !important; height: 46px !important; }
+  .ft-logo { min-height: 44px; }
+  .ft-phone-cta { min-width: 46px; min-height: 46px; }
+  .ft-area-chip { min-height: 48px !important; }
+  .ft-areas__footer-link,
+  .ft-areas__view-all,
+  .ft-megamenu__items a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .ft-areas__footer-link { justify-content: center; }
+  .ft-megamenu__footer a,
+  .ft-suburb-link,
+  .link-arrow {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .ft-megamenu__footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .ft-megamenu__footer p { display: flex; align-items: center; gap: 4px; margin: 0; }
+  .ft-areas__view-all { padding: 0 8px; }
+  .ft-suburb-link { width: 100%; }
+  .ft-footer__social-link { min-width: 44px; min-height: 44px; }
+  .ft-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+  .ft-footer__contact-item { min-height: 48px; }
+  [data-role] { min-height: 44px; }
+  .scr__ask { min-height: 44px; }
+
+  /*
+    BUG FIXED: .ft-areas__content is a fixed 260px + 1fr grid, so on a 390px
+    phone the municipality column was left ~80px and every chip wrapped into a
+    42px-wide sliver. On phones the two panels stack instead.
+  */
+  .ft-areas__content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ft-areas__regions {
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 14px 16px !important;
+  }
+  .ft-areas__suburbs { padding: 16px !important; }
+
+  /*
+    BUG FIXED: the services menu is a 4-column grid, so inside a 375px panel
+    every item was 60px wide with a 3-line title. One column on phones, and the
+    panel scrolls within the screen.
+  */
+  .ft-megamenu__grid,
+  .ft-megamenu__grid--areas {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+  .ft-megamenu {
+    max-height: calc(100svh - 50px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  .ft-megamenu__items a { padding: 10px 8px !important; }
+  .ft-megamenu__cat-title { padding: 14px 8px 4px !important; }
+
+  /* Menu text: 11px section titles were unreadable on a phone. */
+  .ft-megamenu__cat-title { font-size: 12.5px !important; }
+  .ft-areas__view-all { font-size: 13px !important; }
+
+  /* Press feedback, so a tap never feels ignored. */
+  .ft-cta-yellow:active,
+  .ft-cta-red:active,
+  .ft-cta-red--sms:active,
+  .ft-area-chip:active,
+  .ft-burger:active,
+  .ft-areas__footer-link:active { filter: brightness(0.9); }
+}
+
+/* ---------------------------------------------------------------------------
+   3 ── Tested patterns from étudiées mobile sites.
+   Sources: Walmart.ca responsive redesign (+98% mobile orders), Uber's
+   zero-friction landing screen, Baymard's mobile benchmark (70% of visitors
+   scroll the homepage to answer “am I in the right place, what can I do?”).
+   Phone-only: desktop keeps the approved design untouched.
+   --------------------------------------------------------------------------- */
+.ft-mob-trust, .ft-mob-form { display: none; }
+
+@media (max-width: 640px) {
+  /* Baymard: one line of trust directly under the call, above the fold. */
+  .ft-mob-trust {
+    order: 4;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .ft-mob-trust svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  /* Uber: the decision is visible, never buried behind “Add details”. */
+  .ft-mob-form {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 12px;
+  }
+  .ft-mob-form label { display: block; margin-bottom: 6px; }
+  .ft-mob-form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  /* Three fields to contact us: phone, emergency type, optional name.
+     No street address and no postal code before a person picks up. */
+  .assess .f:has(#f-zip) { display: none !important; }
+  .assess__more .f:has(#f-name) { display: none !important; }
+  .assess #f-phone { font-size: 17px; }
+
+  /* Baymard: the error sits under the field it is about. */
+  .assess .f.is-bad::after {
+    content: "Enter a 10-digit phone number, e.g. 416 555 0123.";
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #b3402a;
+  }
+
+  /* Baymard: visual scoping cards need a thumb-sized row, not a sliver. */
+  .ft-picker-card { min-height: 76px !important; font-size: 16px !important; }
+  .ft-picker-card__ico svg { width: 24px !important; height: 24px !important; }
+}

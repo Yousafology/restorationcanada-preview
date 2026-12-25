@@ -1,6 +1,6 @@
 // Restoration Canada — homepage motion + interactions.
-import { Fx } from './fx.js?v=gh1796291348478';
-import { initMap, lookupZip } from './map.js?v=gh1796291348478';
+import { Fx } from './fx.js';
+import { initMap, lookupZip } from './map.js';
 
 const Q = new URLSearchParams(location.search);
 const STILL = Q.has('still');

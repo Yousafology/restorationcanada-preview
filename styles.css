@@ -385,7 +385,7 @@ ul, ol { list-style: none; }
   height: 100%;
   border-radius: 0;
   overflow: hidden;
-  background: #2b2926 url('/restorationcanada-preview/assets/img/room-clean.jpg') right center / cover no-repeat;
+  background: #2b2926;
   isolation: isolate;
   display: flex;
   flex-direction: column;
@@ -425,6 +425,7 @@ ul, ol { list-style: none; }
   z-index: 1;
   pointer-events: none;
   opacity: 0;
+  transition: opacity 0.45s ease;
   transform-origin: right center;
   transform: scale(1.09);
 }

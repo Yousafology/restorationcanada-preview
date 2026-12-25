@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://restorationcanada.ca/sitemap-index.xml
+Disallow: /

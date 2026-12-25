@@ -1,0 +1,32 @@
+{
+  "name": "Restoration Canada: Water, Fire & Storm Damage",
+  "short_name": "Restoration CA",
+  "description": "Emergency water, fire and storm damage restoration across Toronto and the GTA.",
+  "id": "/restorationcanada-preview/v11",
+  "start_url": "/restorationcanada-preview/v11",
+  "scope": "/restorationcanada-preview/v11",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0E1012",
+  "theme_color": "#0E1012",
+  "icons": [
+    {
+      "src": "/restorationcanada-preview/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/restorationcanada-preview/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/restorationcanada-preview/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
