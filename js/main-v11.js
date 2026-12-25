@@ -8,8 +8,9 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CALM = STILL || REDUCE;
 const NOSMOOTH = Q.has('nosmooth') || CALM;
 const MOBILE = () => innerWidth < 981;
-// Phones and Save-Data visitors get the film stills instead of ~7.5 MB of MP4.
-const LITE_MEDIA = () => matchMedia('(max-width: 767px)').matches || navigator.connection?.saveData === true;
+// Save-Data visitors get the film stills instead of ~7.5 MB of MP4.
+// Phones now load and scrub the same process-film clips as desktop.
+const LITE_MEDIA = () => navigator.connection?.saveData === true;
 const PHONE_MQ = matchMedia('(max-width: 767px)');
 const PHONE = PHONE_MQ.matches;
 const isPhone = () => PHONE_MQ.matches;
