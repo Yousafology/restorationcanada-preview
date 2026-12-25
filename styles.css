@@ -1410,6 +1410,21 @@ ul, ol { list-style: none; }
   .sos__call .ico { width: 18px; height: 18px; }
   .sos__text { background: var(--ink-3); color: var(--paper); }
 }
+/* Native hero video on phones: match the centre crop of the fallback photo and
+   the old canvas path. Without this, the desktop right-anchored 1.09x zoom rule
+   makes the mobile video larger, shifted and cropped differently from the poster. */
+@media (max-width: 767px) {
+  .stage--cinema .stage__vid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: none;
+    transform-origin: center center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
